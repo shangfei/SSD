@@ -1,0 +1,201 @@
+.title-slide {
+  background-image: url(../images/logo.png), url("data:image/svg+xml,%3Csvg width='800' height='50' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='50%25' y='50%25' font-size='28' fill='%23ffff' font-family='system-ui, sans-serif' text-anchor='middle' dominant-baseline='middle'%3E Protoplanetary Disk and Planet Formation Summer School 2026%3C/text%3E%3C/svg%3E"), linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url(../images/saturn_ring.jpg);
+  background-size: 120px 120px, 800px 50px, cover, cover;
+  background-position: top right, bottom center, 50% 50%, center center; 
+}
+
+.title-slide h1 {
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: bolder;
+  color: rgb(255,10,10);
+  text-shadow: none !important;
+  background-color: transparent !important;
+}
+
+.title-slide h2 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  color: white;
+}
+
+.title-slide h3:nth-of-type(1) {
+  font-weight: bold;
+  color: rgb(255,255,255);
+  text-shadow: none !important;
+  background-color: transparent !important;
+}
+
+.title-slide h3 {
+  font-weight: bold;
+  color: rgb(0, 200, 255);
+  text-shadow: none !important;
+  background-color: transparent !important;
+};
+
+.title-slide a, a > code {
+    color: rgb(70, 38, 249);
+    text-decoration: none;
+    text-shadow: none !important;
+    background-color: transparent !important;
+}
+
+h1,h2,h3,h4,h5 {
+    text-shadow: none !important;
+    background-color: transparent !important;
+}
+  
+.footer {
+    color: rgb(0, 0, 255);
+    position: fixed;
+    top: 95%;
+    left: 0;
+    text-align: center;
+    width: 100%;
+    text-shadow: none !important;
+    background-color: transparent !important;
+}
+
+.subfooter {
+    color: rgb(0, 0, 255);
+    position: fixed;
+    top: 96%;
+    left: 0;
+    text-align: center;
+    width: 100%;
+    text-shadow: none !important;
+    background-color: transparent !important;
+}
+
+body {
+  font-family: 
+    "Songti SC",             /* macOS 简体中文 */
+    "STSong",                /* macOS 宋体 */
+    "SimSun",                /* Windows 宋体 */
+    "Times New Roman",       /* 优先使用英文字体 */
+    serif;                   /* 保底衬线字体 */
+    text-shadow: none !important;
+    background-color: transparent !important;
+}
+
+.remark-slide p {         /* 兼容旧版本 remark.js */
+  text-shadow: none !important;
+  background-color: transparent !important;
+}
+
+video#bgvid {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 0;
+}
+
+.container { 
+  position:absolute; 
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  text-align: center;
+}
+
+.container video {
+    position: absolute;
+    object-fit: cover;
+    top: -15%;
+    bottom: -15%;
+    right: 0;
+    left: 0;
+    z-index:0;
+    text-shadow: none !important;
+    background-color: transparent !important;
+}
+
+.imgcontainer {
+  position: relative;
+  text-align: center;
+  color: white;
+}
+
+/* Bottom left text */
+.bottom-left {
+  position: absolute;
+  bottom: 8px;
+  left: 16px;
+}
+
+/* Top left text */
+.top-left {
+  position: absolute;
+  top: 8px;
+  left: 16px;
+}
+
+/* Top right text */
+.top-right {
+  position: absolute;
+  top: 8px;
+  right: 36px;
+}
+
+/* Bottom right text */
+.bottom-right {
+  position: absolute;
+  bottom: 8px;
+  right: 16px;
+}
+
+/* Centered text */
+.centered {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.top-center {
+  position: absolute;
+  inline-size: 200%;
+  top: 10%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.overlay {
+    position:absolute;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index:1;
+}
+
+.animate__animated.animate__backInUp {
+  --animate-duration: 5s;  
+}
+
+.title-slide h2 {
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: bolder;
+  color: rgb(245, 200, 105);
+  text-shadow: none !important;
+  background-color: transparent !important;
+}
+
+/* Two-column layout */
+.left-column {
+  width: 30%;
+  height: 100%;
+  float: left;
+}
+.left-column h2, .left-column h3 {
+  color: #1c525399;
+}
+.left-column h2:last-of-type, .left-column h3:last-child {
+  color: #1c5253;
+}
+.right-column {
+  width: 68%;
+  height:100%;
+  float: right;
+  padding-top: 0em;
+}

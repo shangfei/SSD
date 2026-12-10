@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+  <head>
+    <title>基于 REBOUND 的 N 体问题实践 · 太阳系动力学</title>
+    <meta charset="utf-8" />
+    <meta name="author" content="刘尚飞 liushangfei@mail.sysu.edu.cn" />
+    <meta name="date" content="2026-07-24" />
+    <script src="libs/header-attrs/header-attrs.js"></script>
+    <link href="libs/remark-css/default.css" rel="stylesheet" />
+    <link href="libs/remark-css/ninjutsu.css" rel="stylesheet" />
+    <link href="libs/tile-view/tile-view.css" rel="stylesheet" />
+    <script src="libs/tile-view/tile-view.js"></script>
+    <link href="libs/animate.css/animate.xaringan.css" rel="stylesheet" />
+    <link href="libs/tachyons/tachyons.min.css" rel="stylesheet" />
+    <script src="libs/xaringanExtra-progressBar/progress-bar.js"></script>
+    <link href="libs/panelset/panelset.css" rel="stylesheet" />
+    <script src="libs/panelset/panelset.js"></script>
+    <link rel="stylesheet" href="animate.css" type="text/css" />
+    <link rel="stylesheet" href="css/nbody.css" type="text/css" />
+  </head>
+  <body>
+    <textarea id="source">
+class: center, middle, inverse, title-slide, no-scribble, no-banner, title-slide
+
+.title[
+# Gravitational <em>N</em>-body Dynamics<br>and Terrestrial Planet Formation
+]
+.subtitle[
+## with REBOUND examples
+]
+.author[
+### 刘尚飞<br><a href="mailto:liushangfei@mail.sysu.edu.cn" class="email">liushangfei@mail.sysu.edu.cn</a>
+]
+.institute[
+### 中山大学物理与天文学院
+]
+.date[
+### 2026-07-24
+]
+
+---
+
+class: inverse
+background-color: black
+background-image: url(nbody_files/images/rebound.png)
+background-size: contain
+background-position: center center
+
+---
+
+class: inverse,center
+background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url(frontier_files/images/red_spot.jpg)
+background-size: cover, cover
+background-position: center center, 50% 50%
+
+--
+
+# Gravity is universal
+
+--
+
+.large[Momentum equation（Newton's second law] `\(\large{\color{white}{\vec{F}=m\vec{a}}}\)` .large[）]
+
+`$$\large{\rho\frac{\partial {\bf \vec{v}}}{\partial t} + \rho\,{\bf \vec{v}}\cdot \nabla \, {\bf \vec{v}} = - \nabla P + \color{red}{\rho\, {\bf \vec{g}}}}$$`
+
+--
+.left.bigger[The knowledge of gravity field in fluid simulations is usually not easy to obtain:]
+&lt;br&gt;
+.flash.animated.center.big.orange[***Poisson's equation***] `$$\nabla \cdot \vec{g} = -4\pi G \rho$$`
+
+--
+
+***But in particle-based hydrodynamics (SPH), the gravity is the same as in N-body simulations.***
+
+---
+
+class: middle
+background-image: url(frontier_files/images/newton.gif)
+background-size: contain
+background-size: 85% 85%
+background-position: 50% 50%
+
+.footer[艺术想象图：牛顿坐在苹果树下领悟了万有引力]
+
+--
+
+.pull-right[
+.rubberBand.animated.center.black.large[
+`$$\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;F = {\rm G}\frac{m_1 m_2}{r^2}$$`
+
+]
+]
+
+---
+
+## Description of the Gravitational *N*-body Problem
+
+Each member of an aggregate of *N* **.red[point masses]** with masses `\(m_i \,\,(i = 1,\cdots,N)\)` experiences an acceleration arising from the gravitational attraction of ***all the other bodies*** in the system.
+
+--
+
+`$$\frac{\textrm{d}^2 \vec{r}_i}{\textrm{d}t^2} = - \sum_{j=1\;;\;j\neq i}^N \frac{\textrm{G}m_j\left(\vec{r}_i -\vec{r}_j\right)}{\left|\vec{r}_i -\vec{r}_j\right|^3}$$`
+
+--
+
+The problem is completed by specifying the *initial positions* `\(\vec{r}_i\,(t=0)\)` and *velocities* `\(\vec{v}_i\,(t=0)\)` for the *N* particles.
+
+--
+
+These ODEs describe phenomena ranging from the orbits of planets and moons, through the evolution of star clusters, to the spiral structure of galaxies — and, crucially, the final assembly of terrestrial planets.
+
+--
+
+The *goal* is to capture, ***as accurately as possible***, the .red[long-term] behavior of the *N*-body system.
+
+- **few-body problems** (e.g., Solar System, planet formation): .red[accuracy] is paramount
+- **large *N* problems** (star clusters, galaxies): .red[efficiency] becomes essential
+
+---
+
+## Solving *N*-body problems
+
+Rewrite the second-order equations as a set of 2*N* coupled first-order ODEs
+
+`$$\frac{\textrm{d} \vec{r}_i}{\textrm{d}t} = \vec{v}_i$$`
+
+`$$\frac{\textrm{d} \vec{v}_i}{\textrm{d}t} = - \sum_{j=1\;;\;j\neq i}^N \frac{\textrm{G}m_j\left(\vec{r}_i -\vec{r}_j\right)}{\left|\vec{r}_i -\vec{r}_j\right|^3}$$`
+
+In total, we have 6*N* variables to solve
+--
+ (*integrate*). 
+--
+ In ***Euler*** method, one can construct a basic finite difference scheme with a constant time interval `\(\Delta t\)` to proceed the integration
+ 
+ `$$\vec{r}_{i,\, t+\Delta t} = \vec{r}_{i,\, t} + \vec{v}_{i,\,t}\Delta t$$`
+ `$$\vec{v}_{i,\, t+\Delta t} = \vec{v}_{i,\, t} + \vec{F}_{i,\,t}\Delta t$$`
+ 
+--
+
+We know Euler integration method is rudimentary, but why we say that?
+
+---
+
+## Conservation laws
+
+`$$E_\textrm{tot} =  - \frac{1}{2} \sum_{i=1}^N \sum_{j=1\;;\;j\neq i}^N \frac{\textrm{G}m_i m_j}{r_{ij}} + \sum_{i=1}^N \frac{1}{2}m_i v_i^2 \color{green}{+\frac{1}{2}m_\textrm{tot} v^2_\textrm{com}}$$`
+
+`$$\vec{L} _\textrm{tot} = \sum_{i=1}^N m_i\left(\vec{r}_i\times\vec{v}_i\right)$$`
+
+--
+
+To tell a integration scheme is good or not, one can always check the energy and angular momentum conservation
+--
+, .red[but not *vice versa*!]
+
+--
+
+In practice, we often use energy conservation
+
+`$$\Delta E = \frac{E_\textrm{final} - E_\textrm{initial}}{E_\textrm{initial}}$$`
+
+---
+
+## Sun-Earth system in Euler scheme for 100 yrs
+
+`\(\log \Delta E\)` as a function of `\(\log \Delta t\)`. So at most after `\(10^5\)` year, the energy error builds up to `\(\sim 10^{-1}\)` 
+&lt;div align=center&gt;
+  &lt;img src=images/energy_error.png width=50%&gt;
+&lt;/div&gt;
+
+--
+
+Why the best accuracy is achieved at a time step `\(\Delta t \sim 10^{-5}\)` ?
+
+---
+
+## A closer look to the Euler method
+
+Euler method is ***asymmetric*** because the integrated variable solely depends on the initial value.
+
+--
+
+The ODEs have the form `\(\displaystyle \frac{\textrm{d}W}{\textrm{d}t} = g(W)\)`, so we can write down the Taylor series
+
+`$$W^{n+1} = W^n + h \frac{\textrm{d}W}{\textrm{d}t} + \frac{h^2}{2!} \frac{\textrm{d}^2W}{\textrm{d}t^2} + \cdots$$`
+
+--
+
+The Euler method ignors 2nd-order terms and above. A higher-order integration can be designed to estimate `\(g(W)\)` better over a particular interval `\(h\)`.
+
+--
+
+A simple improvement is to utilize the slope of `\(g(t^n, W^n)\)` and the Euler method to estimate
+
+`$$W\left(t^n+\frac{h}{2}\right) = W_b = W\left(t^n\right) + \frac{h}{2} g(t^n, W^n) \Longrightarrow g_b(t^n+\frac{h}{2}, W_b)\,,$$`
+
+which provides a more accurate value for the slope over the interval `\(h\)`.
+
+---
+
+### A classic 4th-order Runge-Kutta method
+
+`$$f_a = g(t^n, W^n)$$`
+
+`$$W_b = W^n + \frac{h}{2} f_a$$`
+
+`$$f_b = g(t^n+\frac{h}{2}, W_b)$$`
+
+`$$W_c = W^n + \frac{h}{2} f_b$$`
+
+`$$f_c = g(t^n+ \frac{h}{2}, W_c)$$`
+
+`$$W_d = W^n + hf_c$$`
+
+`$$f_d = g(t^n+h, W_d)$$`
+
+`$$W^{n+1} = W^n + \frac{1}{6}h f_a + \frac{1}{3} h f_b + \frac{1}{3} h f_c + \frac{1}{6} h f_d$$`
+
+???
+The initial slope, two successive slope estimates at the interval midpoint, an estimate of the slope at the end of the step interval.
+
+---
+
+![](images/Runge-Kutta_slopes.svg)
+
+---
+
+## Time stepping
+
+In practical, one often needs the ability to adapatively increase or decrease the time step. ***Step doubling*** is a commonly used adaptive step control method. `\(W_1\)` and `\(W_1'\)` are estimated values at interval `\(h\)` and `\(2h\)`, respectively.
+
+`$$\delta_e = \left|\frac{W_1 - W_1'}{W_1}\right|$$`
+
+If `\(\delta_e \geq \delta_\textrm{max}\)`, then adequate convergence has not been achieved. So we need to decrease the time step. And the process is repeated until `\(\delta_e \leq \delta_\textrm{max}\)`.
+
+---
+
+## Key Insights from *N*-body Simulations
+
+1. **Stochasticity** — The final terrestrial system is one realization of a chaotic process; many systems look different from the Solar System.
+
+2. **Role of Jupiter** — Jupiter (and its possible early migration, e.g., Grand Tack model) sculpts the inner disk, acts as a dynamical barrier, and helps deliver water-rich material.
+
+3. **Moon-forming impacts** — High-resolution *N*-body + hydro (SPH) hybrids show that a Mars-sized impactor on proto-Earth naturally explains the Earth–Moon system.
+
+4. **Water delivery** — Scattering of outer planetesimals during giant impacts and late instabilities can explain Earth’s oceans.
+
+5. **Long-term stability** — Even the present Solar System is only marginally stable (Mercury can become unstable on Gyr timescales).
+
+---
+
+## Grand Tack &amp; Other Models
+
+- **Grand Tack** (Walsh et al. 2011): Jupiter migrates inward then outward, truncating the terrestrial disk and explaining the Mars mass problem.
+
+- **Nice model** family: Late giant-planet instability that rearranges the outer system and can implant asteroids / deliver volatiles.
+
+- **Pebble accretion + *N*-body**: Hybrid models that grow embryos rapidly via pebbles, then switch to *N*-body giant impacts.
+
+.orange[These frameworks are almost always validated or explored with large suites of *N*-body simulations.]
+
+---
+
+## Open Questions &amp; Frontiers
+
+- Efficiency of planetesimal formation (what fraction of solids ends in planetesimals?)
+
+- Relative importance of pebble vs. planetesimal accretion in the inner disk
+
+- Statistics of giant-impact outcomes (merger fraction, hit-and-run, erosion, satellite formation)
+
+- Why so many exoplanet systems host super-Earths / mini-Neptunes instead of Solar-System-like terrestrials?
+
+- Coupling of *N*-body with atmospheric escape, magnetic fields, and multi-scale physics
+
+---
+
+## REBOUND code
+
+Initially written in C99; now has excellent Python bindings.
+
+Additional forces/effects (migration, drag, GR, etc.) are most easily added via the **REBOUNDx** extension (Tamayo et al. 2019).
+
+--
+
+Which version to use?
+
+- **Python** — rapid prototyping, interactive analysis, easy integration with notebooks and other tools
+- **C** — maximum performance, OpenMP/MPI parallelization, easy to extend with new physics
+
+.left[Ideal for both few-body planetary systems and large suites of terrestrial-planet-formation simulations.]
+</textarea>
+<style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
+<script src="libs/remark/remark.min.js"></script>
+<script>var slideshow = remark.create({
+  "ratio": "16:9",
+  "highlightStyle": "github",
+  "highlightLines": true,
+  "countIncrementalSlides": false
+});
+if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
+  window.dispatchEvent(new Event('resize'));
+});
+(function(d) {
+  var s = d.createElement("style"), r = d.querySelector(".remark-slide-scaler");
+  if (!r) return;
+  s.type = "text/css"; s.innerHTML = "@page {size: " + r.style.width + " " + r.style.height +"; }";
+  d.head.appendChild(s);
+})(document);
+
+(function(d) {
+  var el = d.getElementsByClassName("remark-slides-area");
+  if (!el) return;
+  var slide, slides = slideshow.getSlides(), els = el[0].children;
+  for (var i = 1; i < slides.length; i++) {
+    slide = slides[i];
+    if (slide.properties.continued === "true" || slide.properties.count === "false") {
+      els[i - 1].className += ' has-continuation';
+    }
+  }
+  var s = d.createElement("style");
+  s.type = "text/css"; s.innerHTML = "@media print { .has-continuation { display: none; } }";
+  d.head.appendChild(s);
+})(document);
+// delete the temporary CSS (for displaying all slides initially) when the user
+// starts to view slides
+(function() {
+  var deleted = false;
+  slideshow.on('beforeShowSlide', function(slide) {
+    if (deleted) return;
+    var sheets = document.styleSheets, node;
+    for (var i = 0; i < sheets.length; i++) {
+      node = sheets[i].ownerNode;
+      if (node.dataset["target"] !== "print-only") continue;
+      node.parentNode.removeChild(node);
+    }
+    deleted = true;
+  });
+})();
+// add `data-at-shortcutkeys` attribute to <body> to resolve conflicts with JAWS
+// screen reader (see PR #262)
+(function(d) {
+  let res = {};
+  d.querySelectorAll('.remark-help-content table tr').forEach(tr => {
+    const t = tr.querySelector('td:nth-child(2)').innerText;
+    tr.querySelectorAll('td:first-child .key').forEach(key => {
+      const k = key.innerText;
+      if (/^[a-z]$/.test(k)) res[k] = t;  // must be a single letter (key)
+    });
+  });
+  d.body.setAttribute('data-at-shortcutkeys', JSON.stringify(res));
+})(document);
+(function() {
+  "use strict"
+  // Replace <script> tags in slides area to make them executable
+  var scripts = document.querySelectorAll(
+    '.remark-slides-area .remark-slide-container script'
+  );
+  if (!scripts.length) return;
+  for (var i = 0; i < scripts.length; i++) {
+    var s = document.createElement('script');
+    var code = document.createTextNode(scripts[i].textContent);
+    s.appendChild(code);
+    var scriptAttrs = scripts[i].attributes;
+    for (var j = 0; j < scriptAttrs.length; j++) {
+      s.setAttribute(scriptAttrs[j].name, scriptAttrs[j].value);
+    }
+    scripts[i].parentElement.replaceChild(s, scripts[i]);
+  }
+})();
+(function() {
+  var links = document.getElementsByTagName('a');
+  for (var i = 0; i < links.length; i++) {
+    if (/^(https?:)?\/\//.test(links[i].getAttribute('href'))) {
+      links[i].target = '_blank';
+    }
+  }
+})();
+// adds .remark-code-has-line-highlighted class to <pre> parent elements
+// of code chunks containing highlighted lines with class .remark-code-line-highlighted
+(function(d) {
+  const hlines = d.querySelectorAll('.remark-code-line-highlighted');
+  const preParents = [];
+  const findPreParent = function(line, p = 0) {
+    if (p > 1) return null; // traverse up no further than grandparent
+    const el = line.parentElement;
+    return el.tagName === "PRE" ? el : findPreParent(el, ++p);
+  };
+
+  for (let line of hlines) {
+    let pre = findPreParent(line);
+    if (pre && !preParents.includes(pre)) preParents.push(pre);
+  }
+  preParents.forEach(p => p.classList.add("remark-code-has-line-highlighted"));
+})(document);</script>
+<script type='text/javascript'>
+
+var slideElements
+
+  function getElementForSlide(slide) {
+    slideElements = slideElements || document.querySelectorAll('.remark-slide')
+    return slideElements[slide.getSlideIndex()]
+  }
+
+  slideshow.on('showSlide', function (slide) {
+    Array.from(getElementForSlide(slide).querySelectorAll('video, audio')).forEach(function (vid) {
+      vid.loop = false
+      vid.currentTime = 0
+      vid.play()
+    })
+  })
+
+  slideshow.on('hideSlide', function (slide) {
+    Array.from(getElementForSlide(slide).querySelectorAll('video, audio')).forEach(function (vid) {
+      vid.pause()
+    })
+  })
+
+</script>
+
+<script>
+slideshow._releaseMath = function(el) {
+  var i, text, code, codes = el.getElementsByTagName('code');
+  for (i = 0; i < codes.length;) {
+    code = codes[i];
+    if (code.parentNode.tagName !== 'PRE' && code.childElementCount === 0) {
+      text = code.textContent;
+      if (/^\\\((.|\s)+\\\)$/.test(text) || /^\\\[(.|\s)+\\\]$/.test(text) ||
+          /^\$\$(.|\s)+\$\$$/.test(text) ||
+          /^\\begin\{([^}]+)\}(.|\s)+\\end\{[^}]+\}$/.test(text)) {
+        code.outerHTML = code.innerHTML;  // remove <code></code>
+        continue;
+      }
+    }
+    i++;
+  }
+};
+slideshow._releaseMath(document);
+</script>
+<script>
+window.MathJax = {
+  AuthorInit: function () { MathJax.Ajax.timeout = 120 * 1000; },
+  tex2jax: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true,
+    skipTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+  },
+  TeX: { equationNumbers: { autoNumber: 'AMS' } },
+  messageStyle: 'none'
+};
+</script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+<script>
+(function () {
+  if (window.MathJax && window.MathJax.Hub) return;
+  var s = document.createElement('script');
+  s.type = 'text/javascript';
+  s.src = 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-MML-AM_CHTML';
+  document.head.appendChild(s);
+})();
+</script>
+<a href="index.html" id="nav-back">← 目录</a>
+<style>
+#nav-back{position:fixed;left:14px;bottom:10px;z-index:9999;
+  font:12px/1.6 -apple-system,"PingFang SC",sans-serif;
+  color:#8b96a3;text-decoration:none;opacity:.35}
+#nav-back:hover{opacity:1}
+</style>
+  </body>
+</html>

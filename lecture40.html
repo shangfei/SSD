@@ -48,48 +48,21 @@ background-position: center center
 
 ---
 
-class: inverse,center
-background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url(frontier_files/images/red_spot.jpg)
-background-size: cover, cover
-background-position: center center, 50% 50%
-
---
-
-# Gravity is universal
-
---
-
-.large[Momentum equation（Newton's second law] `\(\large{\color{white}{\vec{F}=m\vec{a}}}\)` .large[）]
-
-`$$\large{\rho\frac{\partial {\bf \vec{v}}}{\partial t} + \rho\,{\bf \vec{v}}\cdot \nabla \, {\bf \vec{v}} = - \nabla P + \color{red}{\rho\, {\bf \vec{g}}}}$$`
-
---
-.left.bigger[The knowledge of gravity field in fluid simulations is usually not easy to obtain:]
-&lt;br&gt;
-.flash.animated.center.big.orange[***Poisson's equation***] `$$\nabla \cdot \vec{g} = -4\pi G \rho$$`
-
---
-
-***But in particle-based hydrodynamics (SPH), the gravity is the same as in N-body simulations.***
+count: false
+background-color: black
+class: inverse
+background-image: url(nbody_files/images/rebound_acknowledgement.png), url(nbody_files/images/rebound.png)
+background-size: 49%, contain
+background-position: bottom right, center center
 
 ---
 
-class: middle
-background-image: url(frontier_files/images/newton.gif)
-background-size: contain
-background-size: 85% 85%
-background-position: 50% 50%
-
-.footer[艺术想象图：牛顿坐在苹果树下领悟了万有引力]
-
---
-
-.pull-right[
-.rubberBand.animated.center.black.large[
-`$$\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;F = {\rm G}\frac{m_1 m_2}{r^2}$$`
-
-]
-]
+count: false
+background-color: black
+class: inverse
+background-image: url(nbody_files/images/rebound_citation_rank_202607.png), url(nbody_files/images/rebound_acknowledgement.png), url(nbody_files/images/rebound.png)
+background-size: 70%, 49%, contain
+background-position: top center, bottom right, center center
 
 ---
 
@@ -235,43 +208,30 @@ If `\(\delta_e \geq \delta_\textrm{max}\)`, then adequate convergence has not be
 
 ---
 
-## Key Insights from *N*-body Simulations
+## Other high-order *general* methods
 
-1. **Stochasticity** — The final terrestrial system is one realization of a chaotic process; many systems look different from the Solar System.
+- Bulirsch-Stoer integration: a *modified midpoint* method, see e.g., *Numerical Recipies in C*.
 
-2. **Role of Jupiter** — Jupiter (and its possible early migration, e.g., Grand Tack model) sculpts the inner disk, acts as a dynamical barrier, and helps deliver water-rich material.
-
-3. **Moon-forming impacts** — High-resolution *N*-body + hydro (SPH) hybrids show that a Mars-sized impactor on proto-Earth naturally explains the Earth–Moon system.
-
-4. **Water delivery** — Scattering of outer planetesimals during giant impacts and late instabilities can explain Earth’s oceans.
-
-5. **Long-term stability** — Even the present Solar System is only marginally stable (Mercury can become unstable on Gyr timescales).
+- ias15 (Rein &amp; Spiegel 2015): a 15th-order modified Runge-Kutta integrator, default integrator in the rebound code
 
 ---
 
-## Grand Tack &amp; Other Models
+## Symplectic integration
 
-- **Grand Tack** (Walsh et al. 2011): Jupiter migrates inward then outward, truncating the terrestrial disk and explaining the Mars mass problem.
+&lt;div style="text-align: justify;"&gt;&lt;p&gt;In planetary systems, merely conserving energy over long timescales is a relatively weak requirement. A more important property is &lt;span style="font-weight: bold;"&gt;time-reversibility&lt;/span&gt;: the integrator should be able to run backwards and recover the initial conditions. Symplectic methods such as leapfrog and Wisdom–Holman mapping satisfy this geometric constraint and therefore avoid artificial secular drifts. The basic idea is to split the total Hamiltonian of the system into two parts.&lt;/p&gt;
+&lt;/div&gt;
 
-- **Nice model** family: Late giant-planet instability that rearranges the outer system and can implant asteroids / deliver volatiles.
+`$$H = H_\textrm{kep} + H_\textrm{interaction}$$`
 
-- **Pebble accretion + *N*-body**: Hybrid models that grow embryos rapidly via pebbles, then switch to *N*-body giant impacts.
+--
 
-.orange[These frameworks are almost always validated or explored with large suites of *N*-body simulations.]
+A simple implementaion is the leapfrog method, in which positions of all particles are integrated for half a time-step while keeping the velocities fixed, and then velocities are integrated for half a time-step while positions are fixed.
+`$$\vec{r}_{n+1} = \vec{r}_n + \vec{v}_{n+1/2} \Delta t$$`
+`$$\vec{v}_{n+1/2} = \vec{v}_{n-1/2} + \vec{a}_n \Delta t$$`
 
----
+--
 
-## Open Questions &amp; Frontiers
-
-- Efficiency of planetesimal formation (what fraction of solids ends in planetesimals?)
-
-- Relative importance of pebble vs. planetesimal accretion in the inner disk
-
-- Statistics of giant-impact outcomes (merger fraction, hit-and-run, erosion, satellite formation)
-
-- Why so many exoplanet systems host super-Earths / mini-Neptunes instead of Solar-System-like terrestrials?
-
-- Coupling of *N*-body with atmospheric escape, magnetic fields, and multi-scale physics
+Symplectic integration is ideal for few body problem in planetary systems where planetary interactions are weak. A more advanced symplectic integrator Wisdom-Holman mapping (Wisdom &amp; Holman 1991) is implemented in REBOUND.
 
 ---
 
@@ -289,6 +249,148 @@ Which version to use?
 - **C** — maximum performance, OpenMP/MPI parallelization, easy to extend with new physics
 
 .left[Ideal for both few-body planetary systems and large suites of terrestrial-planet-formation simulations.]
+
+---
+
+class: middle
+background-image: url(images/rebound.png)
+background-size: contain
+background-position: 50% 50%
+
+---
+
+class: no-banner
+## Visualizing the two-body problem
+
+--
+
+.panelset[
+
+.panel[.panel-name[Plot]
+
+.pull-left[
+&lt;div align=center class="imgcontainer"&gt;
+&lt;img src=AMS_files/figure-html/unnamed-chunk-3-1.png width=90%&gt;
+  &lt;div class="top-right"&gt; .black[Time: 0 yr]                          &lt;/div&gt;
+&lt;/div&gt;
+]
+
+.pull-left[
+&lt;div align=center class="imgcontainer"&gt;
+&lt;img src=AMS_files/figure-html/unnamed-chunk-4-3.png width=90%&gt;
+  &lt;div class="top-right"&gt; .black[Time: 1000 yr]                        &lt;/div&gt;
+&lt;/div&gt;
+]
+
+.footer[🤔]
+]
+
+.panel[.panel-name[Python code]
+
+.pull-left[
+
+
+``` python
+import rebound # Rein &amp; Liu (2012)
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Initializing a simulation
+sim = rebound.Simulation()
+
+# Adding particles into the simulation
+sim.add(m=1);
+sim.add(m=1e-3/300., a=1) #地球质量约为太阳质量的百万分之三
+sim.move_to_com()
+
+# Plot the initial state
+fig = rebound.OrbitPlot(sim,color=True)
+plt.show()
+```
+]
+
+.pull-right[
+
+``` python
+# Integrate for a thousand years
+sim.integrate(1000.*2.*np.pi)
+
+# Plot the final state
+fig = rebound.OrbitPlot(sim,color=True)
+plt.show()
+```
+]
+
+.footer[😄 So easy!]
+]
+]
+
+---
+
+class: no-banner
+## Visualizing the two-body problem
+
+.panelset[
+
+.panel[.panel-name[Python code]
+
+.pull-left[
+
+
+``` python
+import rebound # Rein &amp; Liu (2012)
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Initializing a simulation
+sim = rebound.Simulation()
+
+# Adding particles into the simulation
+sim.add(m=1);
+sim.add(m=1e-3/300., a=1) #地球质量约为太阳质量的百万分之三
+sim.move_to_com()
+
+# Plot the initial state
+fig = rebound.OrbitPlot(sim,color=True)
+plt.show()
+```
+]
+
+.pull-right[
+
+``` python
+# Integrate for a thousand years
+sim.integrate(1000.*2.*np.pi)
+
+# Plot the final state
+fig = rebound.OrbitPlot(sim,color=True)
+plt.show()
+```
+]
+
+.footer[😄 So easy!]
+]
+
+.panel[.panel-name[Plot]
+
+.pull-left[
+&lt;div align=center class="imgcontainer"&gt;
+&lt;img src=AMS_files/figure-html/unnamed-chunk-3-1.png width=90%&gt;
+  &lt;div class="top-right"&gt; .black[Time: 0 yr]                          &lt;/div&gt;
+&lt;/div&gt;
+]
+
+.pull-left[
+&lt;div align=center class="imgcontainer"&gt;
+&lt;img src=AMS_files/figure-html/unnamed-chunk-4-3.png width=90%&gt;
+  &lt;div class="top-right"&gt; .black[Time: 1000 yr]                        &lt;/div&gt;
+&lt;/div&gt;
+]
+
+.footer[🤔]
+]
+
+]
 </textarea>
 <style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
 <script src="libs/remark/remark.min.js"></script>
@@ -467,5 +569,5 @@ window.MathJax = {
   color:#8b96a3;text-decoration:none;opacity:.35}
 #nav-back:hover{opacity:1}
 </style>
-  </body>
+</body>
 </html>

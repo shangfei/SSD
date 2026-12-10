@@ -1,530 +1,90 @@
 <!DOCTYPE html>
-<html lang="" xml:lang="">
-  <head>
-    <title>太阳系动力学</title>
-    <meta charset="utf-8" />
-    <meta name="author" content="刘尚飞   liushangfei@mail.sysu.edu.cn " />
-    <script src="libs/header-attrs/header-attrs.js"></script>
-    <link href="libs/remark-css/default.css" rel="stylesheet" />
-    <link href="libs/remark-css/ninjutsu.css" rel="stylesheet" />
-    <link href="libs/tile-view/tile-view.css" rel="stylesheet" />
-    <script src="libs/tile-view/tile-view.js"></script>
-    <link href="libs/animate.css/animate.xaringan.css" rel="stylesheet" />
-    <link href="libs/tachyons/tachyons.min.css" rel="stylesheet" />
-    <link href="libs/panelset/panelset.css" rel="stylesheet" />
-    <script src="libs/panelset/panelset.js"></script>
-    <script src="libs/xaringanExtra-progressBar/progress-bar.js"></script>
-    <script>
-    /* MathJax 2.7 配置：优先加载本地副本（libs/MathJax），离线可用；
-       若本地缺失则回退到 CDN。数学定界符：$...$ / \(...\) / $$...$$ / \[...\] */
-    window.MathJax = {
-      AuthorInit: function () {
-        MathJax.Ajax.timeout = 120 * 1000;
-      },
-      tex2jax: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']],
-        processEscapes: true,
-        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre']
-      },
-      TeX: { equationNumbers: { autoNumber: 'AMS' } },
-      messageStyle: 'none'
-    };
-    </script>
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-MML-AM_CHTML"></script>
-    <script>
-    /* 本地文件缺失时回退到 CDN（例如只拷了 html 没拷 libs 的场合） */
-    (function () {
-      if (window.MathJax && window.MathJax.Hub) return;
-      var s = document.createElement('script');
-      s.type = 'text/javascript';
-      s.src = 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-MML-AM_CHTML';
-      document.head.appendChild(s);
-    })();
-    </script>
-    <link rel="stylesheet" href="zh-CN.css" type="text/css" />
-    <link rel="stylesheet" href="Lecture39_40.css" type="text/css" />
-  </head>
-  <body>
-    <textarea id="source">
-class: center, middle, inverse, title-slide, title-slide
-
-.title[
-# 太阳系动力学
-]
-.subtitle[
-## 平运动共振的基本理论<br><br />
-<h3><br />
-第39至40课<br />
-</h3>
-]
-.author[
-### 刘尚飞<br><br />
-<h5><br />
-<a href="mailto:liushangfei@mail.sysu.edu.cn" class="email">liushangfei@mail.sysu.edu.cn</a><br />
-</h5>
-]
-.institute[
-### 中山大学物理与天文学院
-]
-.date[
-### 2026年12月9日
-]
-
----
-
-
-
-
-class: compact
-
-## 伽利略卫星的 Laplace 共振
-
-&lt;img src="images/mmr_galilean.gif" class="img-full" style="max-height:260px;"&gt;
-
-&lt;p class="caption"&gt;木卫一、木卫二、木卫三的轨道周期比 \(1:2:4\)（图中标注以木卫一周期为单位）。&lt;/p&gt;
-
-两天体相对中心天体转到同一侧、方向对齐，叫作**合相**；近圆轨道下这时两者距离最近。动画里合相几何周期性重复。为什么它们会被锁住？
-
-???
-开场先给合相定义：相对中心天体同一侧、方向对齐。这里中心是木星，不是太阳；小行星的合相才相对太阳，第 5 页再用。近圆时合相即距离最近。经度按平经度量。
-再放动画，2 分钟，只看合相几何怎样重复。不讲推动方向，那是第 11 页。
-周期 1.769、3.551、7.155 天，比 1:2:4；整数关系 n_I−3n_E+2n_G=0 到太阳系实例页再验证。
-这里只给现象，不给解释；解释是本讲的正题。
-
----
-
-class: inverse, center, section-photo
-background-image: url(images/section_jupiter.jpg)
-background-size: cover
-
-# 为什么有的合相被锁住
-
-## 平动与循环 · 共振角 · 重复的推动
-
-<style>.xe__progress-bar__container {
-  top:0;
-  opacity: 1;
-  position:absolute;
-  right:0;
-  left: 0;
-}
-.xe__progress-bar {
-  height: 0.25em;
-  background-color: #0051BA;
-  width: calc(var(--slide-current) / var(--slide-total) * 100%);
-}
-.remark-visible .xe__progress-bar {
-  animation: xe__progress-bar__wipe 200ms forwards;
-  animation-timing-function: cubic-bezier(.86,0,.07,1);
-}
-@keyframes xe__progress-bar__wipe {
-  0% { width: calc(var(--slide-previous) / var(--slide-total) * 100%); }
-  100% { width: calc(var(--slide-current) / var(--slide-total) * 100%); }
-}</style>
-
-
-
-???
-第39课 45 分钟。开场 2 分钟，伽利略现象 2 分钟，主带空隙 2 分钟，精确通约 4 分钟，
-偏离 0.8% 4 分钟，合相图 3 分钟，轨道根数 2 分钟，近点角 2 分钟，共振角 6 分钟，
-合相推动 6 分钟，内外侧 4 分钟，平动与循环 3 分钟，阶数 5 分钟。
-幻灯片不列目录，不宣布后面的内容。
-现象与合相定义已在上一页给出，这里的问题有了铺垫。
-
----
-
-class: compact
-
-## 主带里的空隙与聚集
-
-&lt;div style="display:flex; gap:24px; align-items:center; justify-content:center;"&gt;
-&lt;div&gt;&lt;img src="images/asteroid_hist_2026.png" style="width:340px;"&gt;&lt;/div&gt;
-&lt;div&gt;&lt;img src="images/hildas_lagrange.gif" style="width:220px;"&gt;&lt;/div&gt;
-&lt;div&gt;&lt;img src="images/asteroid_belt_positions.png" style="width:240px;"&gt;&lt;/div&gt;
-&lt;/div&gt;
-
-&lt;p class="caption"&gt;左：小行星数随半长径的分布（真实数据，2026，2.0–3.5 au），\(3:1\)、\(5:2\)、\(7:3\)、\(2:1\) 处的凹口是 Kirkwood 空隙。中：Hilda 轨道（绿）随木星（红）转动，空心圆是拉格朗日点（平动点）。右：真实位置散点，Hilda 群在 3.97 au。&lt;/p&gt;
-
-与木星成整数周期比的地方，有的被清空、形成 Kirkwood 空隙；`\(3:2\)`（3.97 au）处却聚集着 Hilda 群。合相是另一回事：有的落在同一带平经度里，有的绕圈移动。
-
-**为什么同样是整数周期比，空隙处被清空、Hilda 处却聚集？**
-
-.footnote[
-
-中、右图：HildasOrbitWithLagrangePointsLousy.gif、Asteroidbeltpositions-hilda.svg / Wikimedia Commons / CC BY-SA。
-
-]
-
-???
-先让学生看左图：几处凹口。指出这些位置都和木星的平运动成整数比。左图是真实分布，不是示意。
-中图动画：Hilda 群整体构成随木星转动的三角形，合相避开木星。右图散点：真实位置，Hilda 在 3.97 au（左图范围之外），图上稀疏。
-平动点即限制三体问题的 L1–L5（NJU 用词），与共振角的「平动」同词异义；口头可补「也叫拉格朗日点」。
-本页两句是并列的观察，不是「先看合相就能回答空隙」。粗体问的是清走与聚集；后一句只说合相自己也有两种走法。
-口头点明：空隙也在精确通约上、合相也能平动；被清走是偏心率被抽到交叉轨道，不是合相在漂移。不要让学生以为空隙=周期比不精确，也不要以为锁住就能留住。精确度决定平动/循环，偏心率激发决定清走/留住，是两条轴。
-平动点是限制三体的 L4、L5，也叫拉格朗日点；和第 7 页共振角的平动不是一个词。
-本讲回答「为什么能留住/锁住」的一半（条件与宽度）；「为什么被清走」的一半（偏心率激发、混沌）在第 43–44 课，小结末条收口。幻灯片不宣布后续课次。
-空隙怎样形成的机制不要在这里展开。
-Hilda 是内侧 3:2。下一页先算外侧，讲的时候点明，避免把 6.81 au 和 3.97 au 当成矛盾。
-
----
-
-class: tight-math, snug
-
-## 精确 `\(3:2\)` 下的合相
-
-Hilda 在木星内侧，3.97 au。本页以外侧 `\(3:2\)` 为例：小行星转 2 圈，木星转 3 圈。取 `\(a_p=5.20\,\mathrm{au}\)`，`\(T_p=11.86\,\mathrm{yr}\)`，
-
-`$$\frac{n}{n_p}=\frac{2}{3},\qquad a=5.20\times\left(\frac{3}{2}\right)^{2/3}=6.81\,\mathrm{au},\qquad T=17.79\,\mathrm{yr}$$`
-
-两次合相之间，木星比小行星多走一圈：
-
-`$$T_{\mathrm{conj}}=\frac{360^\circ}{n_p-n}=3\,T_p=35.6\,\mathrm{yr}$$`
-
-这期间木星转了 3 圈，小行星转了 2 圈。周期保持不变的话，下一次合相还在同一平经度。
-
-???
-先点明两个 3:2：Hilda 在内侧，小行星转得比木星快；这一页是外侧，小行星转得慢。
-先写 n/n_p，再由开普勒第三定律得 a 和 T。n=(2/3)n_p，所以 n_p−n=n_p/3，T_conj=3T_p。
-5.20 au 与 11.86 yr 是本讲使用的木星标尺。
-末句只是周期不变时的运动学，不要说「合相被锁住」。锁住要等推动和单摆：合相偏了会被推回，而且偏得不能太大。
-
----
-
-class: tight-math, snug
-
-## 周期比差 `\(0.8\%\)` 时
-
-取周期比略小于精确通约：`\(T=1.488\,T_p\)`，比精确值小 `\(0.8\%\)`，小行星转得比通约处快。两次合相之间，木星仍比小行星多走一圈：
-
-`$$\frac{360^\circ}{1-T_p/T}=\frac{360^\circ}{1-1/1.488}=1098^\circ,\qquad T_{\mathrm{conj}}=\frac{1098^\circ}{30.35^\circ/\mathrm{yr}}=36.2\,\mathrm{yr}$$`
-
-木星走了 3 圈又 `\(18^\circ\)`，小行星走了 2 圈又约 `\(18^\circ\)`。合相平经度每次东移约 `\(18^\circ\)`，大约 `\(720\,\mathrm{yr}\)` 绕一周。
-
-周期比只差 `\(0.8\%\)`。周期若保持不变，合相就一直绕圈移动。
-
-???
-精确值是每次合相木星多走 1080°，这里多走 1098°。小行星走 1098°/1.488≈738°，也是 2 圈又约 18°，不是少走。T 比 1.5 T_p 短，n 更大；两者多走的角度相同，木星仍正好多走一圈。
-20 次合相乘 36.2 yr 约 724 yr，幻灯片写约 720 yr。
-问学生：周期保持不变时，差 0.8% 合相会停住吗？不会，它仍在绕圈。
-这只是周期不变的演示。0.8% 对应半长径偏离约 0.037 au，小于第 21 页模型半宽 0.05 au；放进后面的单摆，势阱底这个初值会被圈住。不要说「差 0.8% 就不被锁住」。
-
----
-
-class: compact
-
-## 合相平经度的两种情形
-
-&lt;img src="images/fig_conjunctions.png" class="img-full" style="max-height:325px;"&gt;
-
-&lt;p class="caption"&gt;连续合相的平经度（示意）。左图，合相在近日点方向 \(\pm12^\circ\) 内来回；右图，周期比 \(1.488\)，每次合相东移 \(18^\circ\)。灰色箭头标出移动方向。&lt;/p&gt;
-
-合相被限制在近日点附近，叫作**平动**（libration）；合相绕整圈移动，叫作**循环**（circulation）。为什么有的平动、有的循环？
-
-???
-右图的 18° 就是上一页的算例。先让学生看点是否聚集，再给出两个名称。
-问句链：第 4 页把清走/聚集和合相的两种走法并列，不要焊成一件事。第 5、6 页是周期不变时合相重复或绕圈，还不是动力学上的锁住。本页命名平动/循环并问现象之别 → 第 11 页答推动，第 15 页起答条件与宽度。
-本页问句不写机制词（推回/抵消），那是第 11 页的答案；也不要写「抵消漂移」——被抵消的是推动净效果，漂移未被抵消。
-图上画的是平经度。真黄经与平经度差一个中心差，量级为 e，图是示意的；学生问起再展开。
-
----
-
-class: compact
-
-## 轨道根数
-
-.pull-left[
-
-&lt;img src="images/orbital_elements_wiki.png" style="max-height:380px;"&gt;
-
-&lt;p class="caption"&gt;灰色是参考面，黄色是轨道面。&lt;/p&gt;
-
-]
-
-.pull-right[
-
-- `\(\Omega\)` 在参考面内，从参考方向量到升交点
-- `\(\omega\)` 在轨道面内，从升交点量到近日点
-- 近日点经度 `\(\varpi=\Omega+\omega\)`；`\(i\to0\)` 时 `\(\Omega\)`、`\(\omega\)` 各自失去意义，`\(\varpi\)` 仍有意义
-- `\(i\)` 是轨道面与参考面的夹角，这里取 `\(i=0\)`
-
-]
-
-.footnote[图：Lasunncty / Wikimedia Commons / CC BY-SA 3.0]
-
-???
-只讲 Ω、i、ω 各在哪个面里量。ϖ = Ω + ω 一句带过，下一页回到轨道面内。
-本页是共振角页的工具准备：ϖ 给出近日点方向，λ=ϖ+M 给出位置。
-下一页先交代 M，再下一页把合相角写成慢变量。
-
----
-
-class: compact
-
-## 三种近点角
-
-.pull-left[
-
-&lt;img src="images/anomalies_wiki.png" style="max-height:360px;"&gt;
-
-&lt;p class="caption"&gt;\(c\) 椭圆中心，\(s\) 太阳，\(z\) 近日点，\(p\) 天体，\(x\) 是 \(p\) 投到辅助圆上的点。&lt;/p&gt;
-
-]
-
-.pull-right[
-
-- `\(\nu\)` 真近点角在焦点量；`\(E\)` 偏近点角、`\(M\)` 平近点角在椭圆中心量
-- 随均匀时间前进的是 `\(M\)`，不是 `\(\nu\)`
-- 所以 `\(\lambda=\varpi+M\)` 随时间线性增长
-
-]
-
-.footnote[图：Lasunncty / Wikimedia Commons / CC BY-SA 3.0]
-
-???
-2 分钟。本讲全程用 M：随均匀时间前进的是 M，故 λ=ϖ+M 线性增长，下一页的组合角才能消去快转。
-真近点角 ν 是真实几何角，前进不均匀；它与 M 之差是中心差，量级 e，第 7 页讲稿注过。
-
----
-
-class: tight-math, snug
-
-## 共振角
-
-平动和循环描述的是合相相对近日点方向的角；要列方程，它得变化得够慢。
-
-合相时两体平经度相等，这个角就是 `\(M\)`。随时间均匀前进的是 `\(M\)`，可是每圈转一周，太快了。
-
-它与真近点角 `\(\nu\)` 差一个中心差，量级 `\(e\)`。取组合角消去快转：
-
-`$$\varphi=(p+1)\lambda-p\lambda_p-\varpi$$`
-
-三项系数之和为零，快转消去。所以 `\(\dot\varphi\approx(p+1)n-p\,n_p\)`，通约附近 `\(\varphi\)` 几乎不动；合相时 `\(\lambda=\lambda_p\)`，`\(\varphi\)` 回到 `\(M\)`。
-
-平动还是循环，就看 `\(\varphi\)`；`\(3:2\)` 即 `\(\varphi=3\lambda-2\lambda_p-\varpi\)`。
-
-???
-7 分钟。按幻灯片的顺序讲，一句一句说。
-合相相对近日点方向的角。合相前后都要用这个角，幻灯片没写，口头补一句。而且要够慢，才好列方程。
-合相时这个角就是 M。几何上量的是 ν，差一个中心差，量级是 e。均匀走的是 M，可是每圈转一周，太快。
-指公式：三项系数 (p+1)−p−1=0，每圈一周的快转消去。φ̇≈(p+1)n−p n_p，通约附近几乎不动。合相时 λ=λ_p，代进去 φ 回到 M。这是代等式，不是第 11 页那种被推回去。q 阶是 qM，第 14 页再讲。
-平动还是循环，就看 φ。写方程只留下这一个角。3:2 即 p=2。下一节写成单摆。不要说封闭形式。长期共振的 ϖ−ϖ_k，被问到再指。
-参考方向不固定是近星点：共振项依赖哪个慢角就减哪个——e 型减 ϖ，i 型减 Ω，含 e' 的项减 ϖ_p；减掉它平动中心才固定。
-不减（φ0=jλ_慢−kλ_快）在通约附近也慢，但平动中心随 ϖ 进动漂移，长期看循环。
-稳定点可在 0 或 π（B&lt;0，冥王星），故「在近星点附近平动」不是前提。
-下一页讲合相为什么被推回，即 φ 为什么被推回稳定点。
-
----
-
-class: compact
-
-## 每次合相的推动
-
-合相时木星离小行星最近，对小行星轨道的影响最大。下一次合相往哪边移动，取决于这次合相在近日点之前还是之后。
-
-&lt;img src="images/fig_kick_sign.png" class="img-full" style="max-height:270px;"&gt;
-
-&lt;p class="caption"&gt;箭头表示这次合相把下一次合相往哪边推（示意），绿色向 \(\varphi\) 增大的方向，红色相反。左图，合相绕整圈，两个方向的推动互相抵消，整体仍向东漂移（灰色箭头）。右图，合相偏离近日点方向，连续几次推动方向相同，把它推了回去。&lt;/p&gt;
-
-合相偏离近日点方向就会被推回，共振角因此来回摆动。
-
-???
-这一页是第 39 课的重点，留足时间。
-每次合相，木星改变小行星的半长径，半长径变了周期就变，下一次合相的位置随之移动。
-按本模型的符号：合相在近日点之后时，每次合相使半长径增大，小行星转得变慢，下一次合相退回；在近日点之前时相反。
-左图合相绕整圈，两个方向的推动一正一负，净效果抵消，合相继续迁移。圈内灰色箭头是这个净的东向漂移，不是某一次推动。近日点和远日点附近 sin φ 接近 0，推动很弱，图上没有画。
-右图不是按时间排的轨迹，只标近日点两侧的合相。偏在近日点之后，箭头顺时针退回；偏在之前，箭头逆时针推向近日点。所以合相被限制在附近来回。
-定量形式就是后面的 −B sin φ，此处先不写公式。
-
----
-
-class: compact
-
-## 内侧与外侧的 `\(3:2\)`
-
-&lt;img src="images/fig_32_sides.png" class="img-full" style="max-height:248px;"&gt;
-
-&lt;p class="caption"&gt;行星 \(a_p=5.20\,\mathrm{au}\)。内侧小行星 \(a=3.97\,\mathrm{au}\)，\(n/n_p=3/2\)，\(\varphi=3\lambda_p-2\lambda-\varpi\)；外侧 \(a=6.81\,\mathrm{au}\)，\(n/n_p=2/3\)，\(\varphi=3\lambda-2\lambda_p-\varpi\)。&lt;/p&gt;
-
-左图是 Hilda，右图是外侧。要使 `\(\dot\varphi\approx0\)`，平经度系数须与平运动成反比、与周期成正比：周期较长者系数较大。若把外侧的共振角用于内侧，`\(\dot\varphi=3n-2n_p=2.5\,n_p\approx76^\circ/\mathrm{yr}\)`，约 `\(4.7\,\mathrm{yr}\)` 转一圈，是快变量，平均时被消去，不能作共振角。
-
-???
-先指轨道：左图是第 4 页的 Hilda，右图是第 5 页的 6.81 au。再读图下两个共振角。76°/yr 由 n_p=30.35°/yr 得到。
-系数规则来自 φ̇≈0：j n_慢≈k n_快，故 j/k=T_慢/T_快。内侧慢者是木星、外侧慢者是小行星，系数各取 3。
-强调这个组合角本身变成了快变量，谈不上近似共振。
-
----
-
-class: compact
-
-## 平动与循环
-
-&lt;img src="images/fig_phi_lib_circ.png" class="img-full" style="max-height:340px;"&gt;
-
-&lt;p class="caption"&gt;周期比都接近 \(3:2\) 的两条轨道（示意）。左图，\(\varphi\) 在有限范围内来回；右图，\(\varphi\) 不断增大。&lt;/p&gt;
-
-两条轨道的周期比都接近 `\(3:2\)`，只有 `\(\varphi\)` 平动的才是共振。`\(\varphi\)` 循环的轨道只是近通约。
-
-???
-对应上一部分的两个合相图：左图平动，右图循环。下一部分用单摆说明两者为什么被一条分界线分开。
-
----
-
-class: tight-math, snug
-
-## 共振的阶数
-
-阶数 `\(q\)` 等于整数比两数之差，也是共振项里 `\(e\)`、`\(i\)` 多项式的阶。这里写的是 `\(e\)` 型项，`\(q\)` 是 `\(\varpi\)` 的系数。`\(3:2\)` 一阶，`\(5:3\)` 二阶，共振角 `\(\varphi=5\lambda-3\lambda_p-2\varpi\)`。一般地，外侧 `\((p+q):p\)` 通约取 `\(\varphi=(p+q)\lambda-p\lambda_p-q\varpi\)`；内侧交换两个平经度。`\(R\)` 是摄动函数（两体之外引力的势），`\(R_{\mathrm{res}}\)` 是其中随 `\(\varphi\)` 变化的共振项，大小为
-
-`$$R_{\mathrm{res}}\propto e^{q}\cos\varphi$$`
-
-| `\(e\)` | `\(e^{1}\)` | `\(e^{2}\)` | `\(e^{3}\)` |
-|---|---:|---:|---:|
-| 0.05 | 0.050 | 0.0025 | 0.00013 |
-| 0.20 | 0.20 | 0.040 | 0.008 |
-
-`\(e=0.05\)` 时一阶项是二阶项的 20 倍，高阶共振因此弱得多。
-
-???
-让学生读表：e 从 0.05 到 0.20，一阶与二阶之比从 20 倍降到 5 倍。
-q 等于整数差，这句对 e 型、i 型都成立。i 型减的是 Ω，不是 ϖ；不要把「q 是 ϖ 的系数」说成一切共振角。
-不展开摄动函数的全部项。半宽随 e^{q/2} 缩小，放在第 40 课。
-合相处 φ=qM（q=1 才退回 M）；现象角是 M=φ/q，摆变量是 φ。FEPS Lecture07 第 18 页的 θ 即此一般式取 ϖ_out 的 e_out 型项。
-
-    </textarea>
-<style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
-<script src="libs/remark/remark.min.js"></script>
-<script>var slideshow = remark.create({
-  "ratio": "16:9",
-  "highlightStyle": "github",
-  "highlightLines": true,
-  "countIncrementalSlides": false
-});
-if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
-  window.dispatchEvent(new Event('resize'));
-});
-(function(d) {
-  var s = d.createElement("style"), r = d.querySelector(".remark-slide-scaler");
-  if (!r) return;
-  s.type = "text/css"; s.innerHTML = "@page {size: " + r.style.width + " " + r.style.height +"; }";
-  d.head.appendChild(s);
-})(document);
-
-(function(d) {
-  var el = d.getElementsByClassName("remark-slides-area");
-  if (!el) return;
-  var slide, slides = slideshow.getSlides(), els = el[0].children;
-  for (var i = 1; i < slides.length; i++) {
-    slide = slides[i];
-    if (slide.properties.continued === "true" || slide.properties.count === "false") {
-      els[i - 1].className += ' has-continuation';
-    }
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>太阳系动力学 · 讲义</title>
+<style>
+  :root { --ink:#1b2a3a; --muted:#6b7785; --line:#dfe5ec; --accent:#0051BA; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body {
+    background:#fbfcfd; color:var(--ink);
+    font-family:"Source Han Serif SC","Source Han Serif CN","Noto Serif CJK SC","Songti SC","STSong",serif;
+    -webkit-font-smoothing:antialiased;
   }
-  var s = d.createElement("style");
-  s.type = "text/css"; s.innerHTML = "@media print { .has-continuation { display: none; } }";
-  d.head.appendChild(s);
-})(document);
-// delete the temporary CSS (for displaying all slides initially) when the user
-// starts to view slides
-(function() {
-  var deleted = false;
-  slideshow.on('beforeShowSlide', function(slide) {
-    if (deleted) return;
-    var sheets = document.styleSheets, node;
-    for (var i = 0; i < sheets.length; i++) {
-      node = sheets[i].ownerNode;
-      if (node.dataset["target"] !== "print-only") continue;
-      node.parentNode.removeChild(node);
-    }
-    deleted = true;
-  });
-})();
-// add `data-at-shortcutkeys` attribute to <body> to resolve conflicts with JAWS
-// screen reader (see PR #262)
-(function(d) {
-  let res = {};
-  d.querySelectorAll('.remark-help-content table tr').forEach(tr => {
-    const t = tr.querySelector('td:nth-child(2)').innerText;
-    tr.querySelectorAll('td:first-child .key').forEach(key => {
-      const k = key.innerText;
-      if (/^[a-z]$/.test(k)) res[k] = t;  // must be a single letter (key)
-    });
-  });
-  d.body.setAttribute('data-at-shortcutkeys', JSON.stringify(res));
-})(document);
-(function() {
-  "use strict"
-  // Replace <script> tags in slides area to make them executable
-  var scripts = document.querySelectorAll(
-    '.remark-slides-area .remark-slide-container script'
-  );
-  if (!scripts.length) return;
-  for (var i = 0; i < scripts.length; i++) {
-    var s = document.createElement('script');
-    var code = document.createTextNode(scripts[i].textContent);
-    s.appendChild(code);
-    var scriptAttrs = scripts[i].attributes;
-    for (var j = 0; j < scriptAttrs.length; j++) {
-      s.setAttribute(scriptAttrs[j].name, scriptAttrs[j].value);
-    }
-    scripts[i].parentElement.replaceChild(s, scripts[i]);
+  main { max-width:46rem; margin:0 auto; padding:5.5rem 1.5rem 6rem; }
+  h1 { font-size:2.5rem; letter-spacing:.10em; margin:0 0 .7rem; font-weight:normal; }
+  .meta { color:var(--muted); font-size:1rem; margin:0 0 3.2rem; }
+  .rule { height:2px; width:4.5rem; background:var(--accent); margin:0 0 3.2rem; }
+  h2 { font-size:.95rem; letter-spacing:.22em; color:var(--muted); font-weight:normal; margin:0 0 1.2rem; }
+  ol { list-style:none; margin:0; padding:0; }
+  li { border-top:1px solid var(--line); }
+  li:last-child { border-bottom:1px solid var(--line); }
+  .row { display:flex; align-items:baseline; gap:1rem; padding:1.2rem .2rem; text-decoration:none; color:inherit; }
+  a.row:hover { background:#f1f6fc; }
+  .no { flex:none; width:8.2rem; color:var(--muted); font-size:.95rem; }
+  .name { flex:1; font-size:1.32rem; }
+  .date { flex:none; width:5.6rem; text-align:right; color:var(--muted); font-size:.95rem; }
+  .go { flex:none; width:5rem; text-align:right; color:var(--accent); font-size:.95rem; }
+  .soon .name, .soon .go { color:#a9b3bf; }
+  .note { margin-top:2.8rem; color:var(--muted); font-size:.92rem; line-height:1.9; }
+  kbd { font-family:inherit; border:1px solid var(--line); border-radius:3px; padding:0 .3em; font-size:.9em; }
+  @media (max-width:640px) {
+    main { padding:3rem 1.2rem 4rem; }
+    h1 { font-size:2rem; }
+    .row { flex-wrap:wrap; gap:.35rem 1rem; }
+    .no, .date { width:auto; text-align:left; }
+    .go { width:auto; }
   }
-})();
-(function() {
-  var links = document.getElementsByTagName('a');
-  for (var i = 0; i < links.length; i++) {
-    if (/^(https?:)?\/\//.test(links[i].getAttribute('href'))) {
-      links[i].target = '_blank';
-    }
-  }
-})();
-// adds .remark-code-has-line-highlighted class to <pre> parent elements
-// of code chunks containing highlighted lines with class .remark-code-line-highlighted
-(function(d) {
-  const hlines = d.querySelectorAll('.remark-code-line-highlighted');
-  const preParents = [];
-  const findPreParent = function(line, p = 0) {
-    if (p > 1) return null; // traverse up no further than grandparent
-    const el = line.parentElement;
-    return el.tagName === "PRE" ? el : findPreParent(el, ++p);
-  };
+</style>
+</head>
+<body>
+<main>
+  <h1>太阳系动力学</h1>
+  <p class="meta">2026 年秋季学期 · 刘尚飞</p>
+  <div class="rule"></div>
 
-  for (let line of hlines) {
-    let pre = findPreParent(line);
-    if (pre && !preParents.includes(pre)) preParents.push(pre);
-  }
-  preParents.forEach(p => p.classList.add("remark-code-has-line-highlighted"));
-})(document);</script>
+  <h2>讲义目录</h2>
+  <ol>
+    <li>
+      <a class="row" href="lecture39_40.html">
+        <span class="no">第 39 至 40 课</span>
+        <span class="name">平运动共振的基本理论</span>
+        <span class="date">12 月 9 日</span>
+        <span class="go">打开 →</span>
+      </a>
+    </li>
+    <li>
+      <div class="row soon">
+        <span class="no">第 41 至 42 课</span>
+        <span class="name">太阳系中的共振结构</span>
+        <span class="date">12 月 16 日</span>
+        <span class="go">待发布</span>
+      </div>
+    </li>
+    <li>
+      <div class="row soon">
+        <span class="no">第 43 至 44 课</span>
+        <span class="name">非线性动力学与轨道稳定性</span>
+        <span class="date">12 月 23 日</span>
+        <span class="go">待发布</span>
+      </div>
+    </li>
+    <li>
+      <div class="row soon">
+        <span class="no">第 45 至 46 课</span>
+        <span class="name">小天体输运与轨道可预测性</span>
+        <span class="date">12 月 30 日</span>
+        <span class="go">待发布</span>
+      </div>
+    </li>
+  </ol>
 
-<script>
-slideshow._releaseMath = function(el) {
-  var i, text, code, codes = el.getElementsByTagName('code');
-  for (i = 0; i < codes.length;) {
-    code = codes[i];
-    if (code.parentNode.tagName !== 'PRE' && code.childElementCount === 0) {
-      text = code.textContent;
-      if (/^\\\((.|\s)+\\\)$/.test(text) || /^\\\[(.|\s)+\\\]$/.test(text) ||
-          /^\$\$(.|\s)+\$\$$/.test(text) ||
-          /^\\begin\{([^}]+)\}(.|\s)+\\end\{[^}]+\}$/.test(text)) {
-        code.outerHTML = code.innerHTML;  // remove <code></code>
-        continue;
-      }
-    }
-    i++;
-  }
-};
-slideshow._releaseMath(document);
-</script>
-<!-- dynamically load mathjax for compatibility with self-contained -->
-<script>
-(function () {
-  var script = document.createElement('script');
-  script.type = 'text/javascript';
-  script.src  = 'FALSE';
-  if (location.protocol !== 'file:' && /^https?:/.test(script.src))
-    script.src  = script.src.replace(/^https?:/, '');
-  document.getElementsByTagName('head')[0].appendChild(script);
-})();
-</script>
-  </body>
+  <p class="note">
+    第 1 至 38 课由李荐扬老师讲授，不在本站收录。<br>
+    讲义用方向键翻页，<kbd>Esc</kbd> 或 <kbd>o</kbd> 看总览。
+  </p>
+</main>
+</body>
 </html>

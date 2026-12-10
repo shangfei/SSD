@@ -1,0 +1,11 @@
+/* Basic zh-CN.css for xaringan Chinese support */
+body {
+  font-family: "Source Han Serif SC", "Source Han Serif CN", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", serif;
+}
+h1, h2, h3, h4 {
+  font-family: "Source Han Serif SC", "Source Han Serif CN", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", serif;
+  font-weight: normal;
+}
+.remark-code, .remark-inline-code {
+  font-family: "Source Code Pro", "Consolas", monospace;
+}

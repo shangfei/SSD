@@ -7,7 +7,7 @@
 https://shangfei.github.io/SSD/
 
 - 第 39 课　平运动共振的基本理论　[打开](https://shangfei.github.io/SSD/lecture39.html)
-- 第 40 课　基于 REBOUND 的 N 体问题实践　[打开](https://shangfei.github.io/SSD/lecture40.html)
+- 第 40 课　基于 REBOUND 的 *N* 体问题实践　[打开](https://shangfei.github.io/SSD/lecture40.html)
 - 第 41 至 42 课　太阳系中的共振结构　待发布
 - 第 43 至 44 课　非线性动力学与轨道稳定性　待发布
 - 第 45 至 46 课　小天体输运与轨道可预测性　待发布
